@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Error')}"></head>
+<body><main><div class="card">
+<h2>Something went wrong <small th:if="${status}" th:text="'(' + ${status} + ')'"></small></h2>
+<p th:text="${message} ?: 'The requested page could not be shown.'"></p>
+<a th:href="@{/home}">Back to home</a></div></main></body>
+</html>

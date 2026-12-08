@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Login')}"></head>
+<body>
+<main style="max-width:420px;text-align:center">
+  <div class="card">
+    <h2>Academic ERP</h2>
+    <div class="err" th:if="${param.error}">Login failed: this Google account is not registered.</div>
+    <p><a class="btn" href="/oauth2/authorization/google">Sign in with Google</a></p>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title}">Academic ERP</title>
+  <style>
+    body{font-family:system-ui,sans-serif;margin:0;background:#f5f6f8;color:#222}
+    nav{background:#1f3a5f;padding:12px 24px;display:flex;gap:18px;align-items:center}
+    nav a,nav button{color:#fff;text-decoration:none;background:none;border:0;font-size:15px;cursor:pointer}
+    nav .sp{flex:1}
+    main{max-width:1000px;margin:24px auto;padding:0 16px}
+    .card{background:#fff;border-radius:8px;padding:16px 20px;margin-bottom:20px;box-shadow:0 1px 3px #0002}
+    table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+    label{display:block;margin:10px 0 2px;font-size:13px;font-weight:600}
+    input,select{padding:6px;width:100%;max-width:420px;box-sizing:border-box}
+    select[multiple]{max-width:620px}
+    button.primary,a.btn{background:#1f3a5f;color:#fff;border:0;padding:8px 16px;border-radius:4px;cursor:pointer;margin-top:12px;text-decoration:none;font-size:14px}
+    .ok{background:#e6f6ea;color:#17652f;padding:10px;border-radius:4px;margin-bottom:12px}
+    .err{background:#fdeaea;color:#a12626;padding:10px;border-radius:4px;margin-bottom:12px}
+    .field-err{color:#a12626;font-size:12px;display:block}
+    .hint{color:#666;font-size:12px}
+    img.avatar{height:56px;width:56px;object-fit:cover;border-radius:50%;background:#ddd}
+  </style>
+</head>
+<body>
+<nav th:fragment="adminNav">
+  <b>Academic ERP</b> <a th:href="@{/admin/faculty}">Faculty</a>
+  <span class="sp"></span>
+  <form th:action="@{/logout}" method="post"><button>Logout</button></form>
+</nav>
+<nav th:fragment="facultyNav">
+  <b>Academic ERP</b> <a th:href="@{/faculty/me}">My profile</a>
+  <span class="sp"></span>
+  <form th:action="@{/logout}" method="post"><button>Logout</button></form>
+</nav>
+</body>
+</html>

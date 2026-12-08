@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Access denied')}"></head>
+<body><main><div class="card"><h2>403 - Access denied</h2>
+<p>Your role is not allowed to open this page.</p><a th:href="@{/home}">Go to my home</a></div></main></body>
+</html>

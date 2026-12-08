@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My profile')}"></head>
+<body>
+<nav th:replace="~{fragments :: facultyNav}"></nav>
+<main><div class="card">
+  <h3>My profile</h3>
+  <img class="avatar" th:if="${employee.photographPath}" th:src="@{'/' + ${employee.photographPath}}" alt="photo">
+  <p><b>Employee ID:</b> <span th:text="${employee.employeeId}"></span></p>
+  <p><b>Name:</b> <span th:text="${employee.firstName + ' ' + employee.lastName}"></span></p>
+  <p><b>Email:</b> <span th:text="${employee.email}"></span></p>
+  <p><b>Title:</b> <span th:text="${employee.title}"></span></p>
+  <h4>Courses I teach</h4>
+  <table>
+    <tr><th>Code</th><th>Name</th><th>Schedule</th></tr>
+    <tr th:each="c : ${courses}"><td th:text="${c.courseCode}"></td><td th:text="${c.name}"></td><td th:text="${c.slotSummary}"></td></tr>
+  </table>
+  <p class="hint">Only an administrator can change these details.</p>
+</div></main>
+</body>
+</html>

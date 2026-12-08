@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Faculty')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav}"></nav>
+<main>
+  <div class="ok" th:if="${success}" th:text="${success}"></div>
+  <div class="card">
+    <h3>Faculty</h3>
+    <table>
+      <tr><th>Photo</th><th>Employee ID</th><th>Name</th><th>Email</th><th>Title</th><th></th></tr>
+      <tr th:each="f : ${faculty}">
+        <td><img class="avatar" th:if="${f.photographPath}" th:src="@{'/' + ${f.photographPath}}" alt="photo"></td>
+        <td th:text="${f.employeeId}"></td>
+        <td th:text="${f.firstName + ' ' + f.lastName}"></td>
+        <td th:text="${f.email}"></td>
+        <td th:text="${f.title}"></td>
+        <td><a class="btn" th:href="@{/admin/faculty/{id}/edit(id=${f.employeeId})}">Edit</a></td>
+      </tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

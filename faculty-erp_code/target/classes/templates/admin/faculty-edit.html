@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Edit faculty')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav}"></nav>
+<main>
+  <div class="card">
+    <h3>Edit faculty <span th:text="${employee.employeeId}"></span></h3>
+    <div class="err" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+
+    <form th:action="@{/admin/faculty/{id}/edit(id=${employee.employeeId})}" th:object="${form}"
+          method="post" enctype="multipart/form-data">
+
+      <label>Employee ID</label>
+      <input th:field="*{employeeId}">
+      <span class="hint">Changing this updates salary records and course assignments automatically.</span>
+      <span class="field-err" th:errors="*{employeeId}"></span>
+
+      <label>First name</label><input th:field="*{firstName}"><span class="field-err" th:errors="*{firstName}"></span>
+      <label>Last name</label><input th:field="*{lastName}"><span class="field-err" th:errors="*{lastName}"></span>
+      <label>Email (Google account used to log in)</label><input th:field="*{email}"><span class="field-err" th:errors="*{email}"></span>
+
+      <label>Title</label>
+      <select th:field="*{title}">
+        <option value="">-- select --</option>
+        <option th:each="t : ${titles}" th:value="${t}" th:text="${t}"></option>
+      </select>
+      <span class="field-err" th:errors="*{title}"></span>
+
+      <label>Photograph</label>
+      <img class="avatar" th:if="${employee.photographPath}" th:src="@{'/' + ${employee.photographPath}}" alt="current photo"><br>
+      <input type="file" name="photo" accept="image/png,image/jpeg">
+      <span class="hint">Optional. .jpg/.png, max 2MB. Leave empty to keep the current photo.</span>
+
+      <label>Courses taught (Ctrl/Cmd-click for multiple; clashing slots are rejected)</label>
+      <select th:field="*{courseIds}" multiple size="8">
+        <option th:each="c : ${allCourses}" th:value="${c.id}"
+                th:text="${c.courseCode + ' - ' + c.name + '  [' + c.slotSummary + ']'}"></option>
+      </select>
+      <span class="field-err" th:errors="*{courseIds}"></span>
+
+      <br><button class="primary">Save changes</button>
+      <a class="btn" style="background:#777" th:href="@{/admin/faculty}">Cancel</a>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Records linked to this employee</h3>
+    <p class="hint">These rows reference the employee id. After an id change they must still appear here.</p>
+    <b>Courses assigned (faculty_courses)</b>
+    <ul><li th:each="c : ${assigned}" th:text="${c.courseCode + ' - ' + c.name + ' [' + c.slotSummary + ']'}"></li>
+        <li th:if="${assigned.isEmpty()}"><i>none</i></li></ul>
+    <b>Salary history (employee_salary)</b>
+    <table>
+      <tr><th>Date</th><th>Amount</th><th>Description</th></tr>
+      <tr th:each="s : ${salaries}"><td th:text="${s.paymentDate}"></td><td th:text="${s.amount}"></td><td th:text="${s.description}"></td></tr>
+      <tr th:if="${salaries.isEmpty()}"><td colspan="3"><i>no salary records</i></td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>
